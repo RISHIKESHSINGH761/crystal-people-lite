@@ -35,7 +35,11 @@ Before running Playwright, run the build and `npx playwright install chromium`, 
 
 ## Free hosting
 
-Push the repository to GitHub and import it into a Netlify **Free** project. Netlify detects Next.js and installs its framework adapter. Set both `NEXT_PUBLIC_SUPABASE_*` values for build and runtime, and set `SUPABASE_SERVICE_ROLE_KEY` and `GEMINI_API_KEY` as server-side deployment secrets. `CRYSTAL_DEMO_PASSWORD` is only needed for seeding and browser tests. Set Supabase Auth's site URL to the production URL, deploy, and verify the public endpoint using the browser suite. Keep the Google project on the free tier and use a Supabase Free project.
+Push the repository to GitHub and deploy it to a Netlify **Free** project with the Next.js runtime. For CLI deployments, build and package on Linux. Set both `NEXT_PUBLIC_SUPABASE_*` values for build and runtime, and set `CRYSTAL_COACH_PROVIDER=supabase` for production.
+
+Deploy the `performance-coach` Edge Function to the dedicated Supabase Free project using the Supabase CLI. Supply `GEMINI_API_KEY` as a Supabase Edge Function secret from a private environment file. The Edge Function uses the project-provided service role key for its cache and quota checks. It verifies the employee's Supabase session before reading reviews or calling Gemini. Set Supabase Auth's site URL to the production URL, then verify the public deployment with the browser suite. Keep the Google project on the free tier.
+
+`CRYSTAL_DEMO_PASSWORD` is only needed for seeding and browser tests.
 
 ## Architecture
 

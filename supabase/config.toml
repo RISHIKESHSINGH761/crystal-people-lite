@@ -36,3 +36,8 @@ enabled = false
 
 [edge_runtime]
 enabled = false
+
+[functions.performance-coach]
+entrypoint = "./functions/performance-coach/index.js"
+import_map = "./functions/performance-coach/deno.json"
+verify_jwt = false
