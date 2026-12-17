@@ -89,11 +89,15 @@ test("Gemini generates and reuses a structured coaching plan", async ({ page }) 
   });
   expect(crossOrigin.status()).toBe(403);
   await page.getByRole("link", { name: "AI coach", exact: true }).click();
+  const generation = page.waitForResponse((response) =>
+    new URL(response.url()).pathname === "/api/coach" && response.request().method() === "POST");
   await page.getByRole("button", { name: "Generate my plan" }).click();
+  const response = await generation;
+  expect(response.status()).toBe(200);
   await expect(page.getByRole("heading", { name: "30-day action plan" })).toBeVisible({ timeout: 28_000 });
   await expect(page.locator(".action-plan li")).toHaveCount(3);
   if (process.env.CRYSTAL_E2E_EXPECT_FRESH_AI === "1") {
-    await expect(page.getByText(/^GEMINI PLAN/)).toBeVisible();
+    expect((await response.json()).cached).toBe(false);
   }
   await page.getByRole("button", { name: "Check for a new plan" }).click();
   await expect(page.getByText(/SAVED GEMINI PLAN/)).toBeVisible();
