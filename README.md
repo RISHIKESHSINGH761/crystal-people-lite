@@ -4,6 +4,8 @@ Crystal People is a monthly performance review workspace built for the Crystal G
 
 ## Evaluate the demo
 
+Open the [hosted Crystal People workspace](https://crystal-people-lite-rishikesh.netlify.app). The submission includes the fictional demo password separately.
+
 1. Sign in as **Priya Raman** using `manager@demo.crystalpeople.example`. Open **Write review**, choose **Aanya Mehta** and the current month, then rate Output Quality, Attendance and Teamwork and enter at least 10 characters of feedback. Publish, then use **Read reviews** to confirm the entry. A second review for the same employee and month is rejected. If the current month has already been used in a shared demo, choose another unreviewed employee or month.
 2. Sign out and sign in as **Aanya Mehta** using `employee01@demo.crystalpeople.example`. The overview shows the latest ratings, the six-month chart and manager feedback. Open **Review timeline** to expand a historical review.
 3. Open **AI coach** and select **Generate my plan**. Gemini summarises trends, strengths and development areas, then proposes three actions with a cadence and success measure. Reopening the coach and requesting the same plan reuses the stored result.

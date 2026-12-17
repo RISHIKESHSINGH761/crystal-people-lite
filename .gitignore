@@ -12,5 +12,6 @@ next-env.d.ts
 .vercel/
 .netlify/
 output/demo-local-credentials.txt
+output/demo-live-credentials.txt
 supabase/.temp/
 supabase/.branches/

@@ -83,11 +83,18 @@ test("manager publishes a review, database rejects duplicate, employee sees rati
 
 test("Gemini generates and reuses a structured coaching plan", async ({ page }) => {
   test.skip(!password || process.env.CRYSTAL_E2E_LIVE_AI !== "1", "Explicit live Gemini verification consumes free-tier quota");
-  await signIn(page, employee);
+  await signIn(page, process.env.CRYSTAL_E2E_COACH_EMAIL || employee);
+  const crossOrigin = await page.request.post("/api/coach", {
+    headers: { origin: "https://cross-origin.example", "sec-fetch-site": "cross-site" },
+  });
+  expect(crossOrigin.status()).toBe(403);
   await page.getByRole("link", { name: "AI coach", exact: true }).click();
   await page.getByRole("button", { name: "Generate my plan" }).click();
   await expect(page.getByRole("heading", { name: "30-day action plan" })).toBeVisible({ timeout: 28_000 });
   await expect(page.locator(".action-plan li")).toHaveCount(3);
+  if (process.env.CRYSTAL_E2E_EXPECT_FRESH_AI === "1") {
+    await expect(page.getByText(/^GEMINI PLAN/)).toBeVisible();
+  }
   await page.getByRole("button", { name: "Check for a new plan" }).click();
   await expect(page.getByText(/SAVED GEMINI PLAN/)).toBeVisible();
 });

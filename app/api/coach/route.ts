@@ -14,7 +14,10 @@ function reply(body: unknown, status = 200) {
 
 export async function POST(request: Request) {
   const origin = request.headers.get("origin");
-  if (origin && origin !== new URL(request.url).origin) return reply({ error: "Open the coach from your workspace." }, 403);
+  const fetchSite = request.headers.get("sec-fetch-site");
+  // Browsers compare the public origins before a reverse proxy rewrites the request URL.
+  const crossOrigin = fetchSite ? fetchSite !== "same-origin" : origin && origin !== new URL(request.url).origin;
+  if (crossOrigin) return reply({ error: "Open the coach from your workspace." }, 403);
   const database = await supabaseServer();
   const config = publicSupabaseConfig();
   if (!database || !config) return reply({ error: "The workspace is unavailable." }, 503);
